@@ -277,6 +277,8 @@ source 'https://cdn.cocoapods.org/'
 
 Starting with native SDK 11.16.0, new THEOplayer podspecs are published to this repository instead of CocoaPods Trunk. No changes are needed if you use Swift Package Manager.
 
+If your existing `Podfile.lock` still resolves the THEOplayer pods from Trunk, run `pod update THEOplayerSDK-core THEOplayer-Integration-THEOlive` from your `ios/` directory after adding the source.
+
 To try the app on an iOS device, run `flutter run -d <device-id>`.
 
 ## Getting started on Web
