@@ -1,6 +1,8 @@
 ## Unreleased
 
-* Updated the native iOS and Android SDKs to 11.17.0. CocoaPods users must add the THEOplayer specs repository to their app's Podfile.
+* Updated THEOplayer to 11.17.0.
+
+* CocoaPods users must add the THEOplayer specs repository to their app's Podfile.
 
 ## 11.15.1
 
