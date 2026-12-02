@@ -667,28 +667,22 @@ Future<void> runTHEOliveAbrStrategyQualityTest(WidgetTester tester, AndroidViewC
   final videoTrack = player.videoTracks[0];
   expect(videoTrack.qualities.length, greaterThan(0));
 
-  // Get player view size in physical pixels (native SDK uses physical pixels)
   final viewSize = tester.getSize(chromlessPlayerView);
   final devicePixelRatio = tester.view.devicePixelRatio;
+  final physicalWidth = (viewSize.width * devicePixelRatio).toInt();
   final physicalHeight = (viewSize.height * devicePixelRatio).toInt();
-  testLog("Player view size: ${viewSize.width}x${viewSize.height} (logical), physical height: $physicalHeight");
+  testLog("Player view size: ${viewSize.width}x${viewSize.height} (logical), ${physicalWidth}x$physicalHeight (physical)");
 
-  // Find the highest quality that fits the physical view height
-  int expectedBandwidth = 0;
-  for (final quality in videoTrack.qualities) {
-    if (quality.height <= physicalHeight && quality.bandwidth > expectedBandwidth) {
-      expectedBandwidth = quality.bandwidth;
-    }
-  }
-
-  // If no quality fits, native SDK picks the lowest (smallest) quality
-  if (expectedBandwidth == 0) {
-    expectedBandwidth = videoTrack.qualities.first.bandwidth;
-    for (final quality in videoTrack.qualities) {
-      if (quality.bandwidth < expectedBandwidth) {
-        expectedBandwidth = quality.bandwidth;
-      }
-    }
+  final qualities = videoTrack.qualities.toList();
+  final int expectedBandwidth;
+  if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) {
+    // iOS chooses the first rendition that covers the view width, breaking ties by lower bandwidth.
+    qualities.sort((a, b) => a.width == b.width ? a.bandwidth.compareTo(b.bandwidth) : a.width.compareTo(b.width));
+    expectedBandwidth = qualities.firstWhere((quality) => quality.width >= physicalWidth, orElse: () => qualities.last).bandwidth;
+  } else {
+    // Android chooses the highest bandwidth that fits the view height, or the lowest if none fits.
+    qualities.sort((a, b) => a.bandwidth.compareTo(b.bandwidth));
+    expectedBandwidth = qualities.lastWhere((quality) => quality.height <= physicalHeight, orElse: () => qualities.first).bandwidth;
   }
 
   testLog("Available qualities:");
@@ -696,12 +690,10 @@ Future<void> runTHEOliveAbrStrategyQualityTest(WidgetTester tester, AndroidViewC
     testLog("  ${quality.width}x${quality.height}, bandwidth=${quality.bandwidth}");
   }
 
-  // With quality strategy, the initial active quality should be the highest fitting the view
   final activeQuality = videoTrack.activeQuality;
   expect(activeQuality, isNotNull, reason: "Active quality should be available after playback starts");
   testLog("Initial active quality: ${activeQuality!.width}x${activeQuality.height}, bandwidth=${activeQuality.bandwidth}");
-  testLog("Expected bandwidth (highest fitting view): $expectedBandwidth");
+  testLog("Expected bandwidth for the view size: $expectedBandwidth");
 
-  // Verify the initial active quality matches the expected quality for view size
-  expect(activeQuality.bandwidth, equals(expectedBandwidth), reason: "Quality strategy should select the highest bandwidth video quality fitting the view size");
+  expect(activeQuality.bandwidth, equals(expectedBandwidth), reason: "Quality strategy should select the initial video quality for the view size");
 }
