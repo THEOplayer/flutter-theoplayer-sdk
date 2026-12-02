@@ -1,0 +1,39 @@
+/*!
+ THEOplayer
+
+ Usage of this software is limited by the THEOplayer License.
+
+ It is prohibited to reverse engineer, decompile, translate,
+ disassemble, decipher, decrypt, or otherwise attempt to
+ discover the source code of this software.
+
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+ OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+ NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+ HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+ FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+ OTHER DEALINGS IN THE SOFTWARE.
+
+ For more information, visit https://www.theoplayer.com or contact
+ contact @ theoplayer . com
+
+ This product makes use of Open Source Software: video.js
+ (Apache 2.0 - Copyright Brightcove, Inc.), long.js (Apache 2.0),
+ nodejs-langs (MIT - Copyright Andrew Lawson), promise-polyfill
+ (MIT - Copyright (c) 2014 Taylor Hakes & Forbes Lindesay),
+ shaka-player (Apache 2.0 - Copyright 2016 Google LLC)
+ The code of these projects has been heavily modified during
+ integration.
+ More information on the licenses can be found here: Apache 2.0
+ (http://www.apache.org/licenses/LICENSE-2.0), MIT
+ (https://opensource.org/licenses/MIT)
+
+
+ THEOplayer is based on patented technology developed by
+ THEO Technologies (https://www.theoplayer.com).
+
+ Version: 11.17.0
+ Created: 2026-12-02T09:09:45.326Z
+ */var t="u">typeof globalThis?globalThis:"u">typeof self?self:void 0!==e?e:"u">typeof global?global:this,e=t.window,r=(t.document,t.location,t.navigator,t.setTimeout,t.clearTimeout,t.setInterval),i=t.clearInterval,a=(t.Error,t.TypeError,t.SyntaxError,t.Object,t.Math),s=(t.parseInt,t.parseFloat,t.isNaN);t.Uint8Array,t.Worker,t.WorkerGlobalScope,t.XMLHttpRequest,function(t){var e="function"==typeof t&&!!t.iterator;if(!e||!t.for||!t.dispose||!t.asyncDispose){var r=0,i=a.random().toString(36).slice(2),s=e?function(e){return t(e)}:function(t){return"Symbol$"+t+"$"+i+"$"+ ++r},n=e?t.for||t:function(t){return"Symbol$"+t};s.for=n,s.iterator=_("iterator"),s.asyncIterator=_("asyncIterator"),s.dispose=_("dispose"),s.asyncDispose=_("asyncDispose")}function _(r){return e&&t[r]||n("Symbol."+r)}}(t.Symbol);import{Id as n,n as _,na as o,sd as h,t as d,wd as c}from"./core.js";var l=class{constructor(t,e){this.tT=t,this.tee=e,this.ter=void 0,this.tei=!1,this.tea=!1,this.tes=[],this.ten=-1/0,this.te_=void 0,this.teo=!1,this.teh=void 0,this.ted=void 0,this.ttA=()=>{this.tei||(this.tee.tec(),this.teo&&this.tee.tel(),this.tei=!0)},this.ttg=()=>{this.tee.teu(),this.tea=!0},this.tev=()=>{this.ten<this.tT.eJ()&&(this.ten=this.tT.eJ()),this.tek()},this.tep=()=>{this.tei&&(this.te_=performance.now(),this.tee.tem(this.tT.eJ()))},this.teg=()=>{this.te_&&(this.tee.tey((performance.now()-this.te_)/1e3),this.te_=void 0)},this.EJ=()=>{this.ten<this.tT.eJ()&&(this.ten=this.tT.eJ()),this.tee.ZE(this.tT.af().message)},this.teE=()=>{let t=1/0===this.tT.tZ();t&&!this.teo&&(this.teo=t,this.tef())},this.Qd=()=>{this.tee.teT(this.ten),this.tee.teb()},this.teS=()=>{void 0!==this.ted&&this.tee.teA(this.teL)}}get teL(){return void 0===this.ted?0:(performance.now()-this.ted)/1e3}teD(t){this.ter=t,this.tee.teP(t),this.tT.q("play",this.ttA),this.tT.q("ended",this.ttg),this.tT.q("timeupdate",this.tev),this.tT.q("error",this.EJ),this.tT.q("waiting",this.tep),this.tT.q(["canplay","canplaythrough","playing"],this.teg),this.tT.q("durationchange",this.teE),e.addEventListener("beforeunload",this.Qd)}tew(){this.tT.ey("play",this.ttA),this.tT.ey("ended",this.ttg),this.tT.ey("timeupdate",this.tev),this.tT.ey("error",this.EJ),this.tT.ey("waiting",this.tep),this.tT.ey(["canplay","canplaythrough","playing"],this.teg),this.tT.ey("durationchange",this.teE),e.removeEventListener("beforeunload",this.Qd),this.tea||(this.tee.teT(this.ten),this.tee.teI()),this.teo&&this.teF(),this.ter=void 0,this.tei=!1,this.tea=!1,this.ten=-1/0,c(this.tes)}tef(){this.tei&&this.tee.tel(),this.ted=performance.now(),this.teh=r(this.teS,6e4)}teF(){this.tee.te$(this.teL),this.teo=!1,this.ted=void 0,this.teh&&(i(this.teh),this.teh=void 0)}tek(){if(s(this.tT.tZ()))return;let t=10*n(this.tT.eJ()/this.tT.tZ()*100,10);h(this.tes,t)||(this.tes.push(t),this.tee.teB(t))}},u=class{teP(t){this.teC(["setDocumentTitle",t.itemTitle]),this.teC(["setCustomUrl",`https://content.streamone.net/embed/cust=Xo9oT45EptMG/account=${t.accountID}/item=${t.itemID}`]),this.teC(["trackPageView"])}tec(){this.teU("item first play","viewing","1")}teI(){this.teU("item skipped","skipped","1")}teB(t){this.teU("item progress","percent",`${t}`)}teb(){this.teU("item abandoned","window closed","1")}teT(t){this.teU("item time","watched",`${t}`)}teu(){this.teU("item finished","ended","1")}tem(t){this.teU("buffering started","timestamp",`${t}`)}tey(t){this.teU("buffering ended","duration",`${t}`)}ZE(t){this.teU("error","message",`${t}`)}tel(){this.teU("livestream first play","viewing","1")}teA(t){this.teU("livestream progress","duration",`${t}`)}te$(t){this.teU("livestream time","watched",`${t}`)}teU(t,e,r){this.teC(["trackEvent","Video",t,e,r])}teC(t){let e="u">typeof _paq?_paq:void 0;e?e.push(t):console.warn("The Piwik library required for the StreamOne pre-integration was not found. Make sure it is loaded before instantiating THEOplayer.")}},v=class{constructor(t,e,r){this.tT=t,this.oD=e,this.tee=r,this.teM=void 0,this.teQ=[],this.ttd=()=>{this.teM=this.tT.tZ(),this.tee.teW(this.teM)},this.tty=()=>{this.teM&&(this.tee.teN(this.teM),c(this.teQ),this.teM=void 0)},this.ttp=t=>{if(!this.teM)return;let e=this.teM-this.teM*t.Jp;this.tee.teq(e),this.teM=void 0},this.ttS=()=>{this.teM=this.tT.tZ(),this.tee.teO()},this.tev=()=>{let t=this.tej;if(!(!this.teG||!t||h(this.teQ,t))){switch(t){case 1:this.tee.teH();break;case 2:this.tee.teR();break;case 3:this.tee.teV();break;case 4:this.tee.teX()}this.teQ.push(t)}},this.Qd=()=>{this.tee.tex()}}get tej(){if(!this.teM)return;let t=this.tT.eJ()/this.teM;return a.floor(4*t)+1}get teG(){return void 0!==this.teM}teD(){this.oD.q("QA",this.ttd),this.oD.q("hV",this.tty),this.oD.q("Qb",this.ttp),this.oD.q("U",this.ttS),this.tT.q("timeupdate",this.tev),e.addEventListener("beforeunload",this.Qd)}tew(){this.oD.ey("QA",this.ttd),this.oD.ey("hV",this.tty),this.oD.ey("Qb",this.ttp),this.oD.ey("U",this.ttS),this.tT.ey("timeupdate",this.tev),c(this.teQ),e.removeEventListener("beforeunload",this.Qd),this.teM=void 0}},k=class{constructor(t){this.tee=t}teW(t){this.tee.teU("ad start","duration",`${t}`)}teN(t){this.tee.teU("ad finished","duration",`${t}`)}teq(t){this.tee.teU("ad skipped","remaining time",`${t}`)}teO(){this.tee.teU("ad blocker","detected","1")}teH(){this.tee.teU("ad progress","firstQuartile","")}teR(){this.tee.teU("ad progress","secondQuartile","")}teV(){this.tee.teU("ad progress","thirdQuartile","")}teX(){this.tee.teU("ad progress","fourthQuartile","")}tex(){this.tee.teU("ad abandoned","window closed","1")}},p=class{constructor(t){this.tT=void 0,this.tez=void 0,this.teJ=void 0,this.teK=!1,this.gR=()=>{this.teK&&(this.tez.tew(),this.teJ&&this.teJ.tew());let t=this.tT.gP();if(this.teK=!1,!t)return;let e=function(t){if(t.analytics)for(let r of t.analytics){var e;if((e=r)&&"streamone"===e.integration)return r}}(t);e&&(this.teK=!0,this.tez.teD(e),this.teJ&&this.teJ.teD())},this.teY=()=>{this.tT.ey("sourcechange",this.gR),this.tT.ey("destroy",this.teY),this.teK&&(this.tez&&this.tez.tew(),this.teJ&&this.teJ.tew(),this.teK=!1)},this.tT=t;let e=new u;if(this.tez=new l(t,e),t.tB){let r=new k(e);this.teJ=new v(t,t.tB,r)}t.q("sourcechange",this.gR),t.q("destroy",this.teY)}};o(t=>{new p(t)}),d(_.STREAMONE);

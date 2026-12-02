@@ -5983,6 +5983,28 @@ export interface CustomAdIntegrationController {
    */
   skipAd(ad: Ad): void;
   /**
+   * Report that the given ad counts as an impression.
+   *
+   * @remarks
+   * - An {@link AdsEventMap.adimpression} event will be fired on every call.
+   *
+   * @param ad
+   * @throws Error
+   *   If the ad is not {@link beginAd | started}.
+   */
+  reportAdImpression(ad: Ad): void;
+  /**
+   * Report that the user clicked on the given ad's clickthrough, or on one of its companions.
+   *
+   * @remarks
+   * - An {@link AdsEventMap.adclicked} event will be fired.
+   * - The player does not open {@link Ad.clickThrough}; the integration is responsible for that.
+   * - The ad does not need to be playing, since a companion can stay visible after its ad ended.
+   *
+   * @param ad
+   */
+  reportAdClick(ad: Ad): void;
+  /**
    * Remove the given ad.
    *
    * @remarks
@@ -7038,6 +7060,19 @@ export interface CastStateChangeEvent extends Event<'statechange'> {
   readonly state: CastState;
 }
 /**
+ * Fired when a cast integration encounters a non-fatal error.
+ *
+ * @category Casting
+ * @category Events
+ * @public
+ */
+export interface VendorCastErrorEvent extends Event<'error'> {
+  /**
+   * The error.
+   */
+  readonly error: Error;
+}
+/**
  * The state of a casting process, represented by a value from the following list:
  * <br/> - `'unavailable'`: No available cast devices.
  * <br/> - `'available'`: Cast device available, but the player is not connected.
@@ -7059,6 +7094,10 @@ export interface VendorCastEventMap {
    * Fired when the {@link VendorCast.state | state} changes.
    */
   statechange: CastStateChangeEvent;
+  /**
+   * Fired when an error occurs while casting or trying to cast.
+   */
+  error: VendorCastErrorEvent;
 }
 /**
  * Common API for all cast integrations.
@@ -7142,6 +7181,13 @@ export interface ContentProtectionError extends THEOplayerError {
    * <br/> - Only available when {@link ContentProtectionError.code} is {@link ErrorCode.CONTENT_PROTECTION_INTERNAL_ERROR}.
    */
   readonly systemCode?: number;
+  /**
+   * The key system that caused the error.
+   *
+   * @remarks
+   * <br/> - Not available when the error cannot be attributed to a single key system, for example when several key systems were attempted and none is supported, or while casting to Chromecast.
+   */
+  readonly keySystem?: KeySystemId | 'clearkey';
 }
 /**
  * Fired when an error related to content protection occurs.
@@ -7182,6 +7228,22 @@ export interface ContentProtectionErrorEvent extends Event<'contentprotectionerr
    * @deprecated use {@link ContentProtectionError.systemCode | errorObject.systemCode} instead
    */
   readonly systemCode?: number;
+}
+/**
+ * Fired when a key is usable for decryption.
+ *
+ * @category Content Protection
+ * @category Events
+ * @public
+ */
+export interface ContentProtectionSuccessEvent extends Event<'contentprotectionsuccess'> {
+  /**
+   * The key system that made the key usable.
+   *
+   * @remarks
+   * <br/> - Not available when the player cannot determine the key system, for example while casting to Chromecast.
+   */
+  readonly keySystem?: KeySystemId | 'clearkey';
 }
 /**
  * Provides estimates on the current network state.
@@ -12719,7 +12781,7 @@ export interface MultiViewPlayerEventMap {
  *
  * @remarks
  * <br/> - Available since v4.3.0
- * <br/> - Only available with the feature `'multiview'`.
+ * <br/> - Only available with the feature `'multiview'`, or after importing the `theoplayer/multiview` module.
  * <br/> - Only supported on modern browsers such as evergreen Chrome, Firefox and Safari. Not supported on Internet Explorer.
  *
  * @category API
@@ -14359,7 +14421,7 @@ export interface GlobalChromecast {
  * @category Errors
  * @public
  */
-export interface ChromecastError {
+export interface ChromecastError extends Error {
   /**
    * The error code of the error.
    */
@@ -14395,7 +14457,7 @@ export type ChromecastErrorCode = 'CANCEL' | 'TIMEOUT' | 'API_NOT_INITIALIZED' |
  * @category Casting
  * @public
  */
-export interface ChromecastErrorEvent extends Event<'error'> {
+export interface ChromecastErrorEvent extends VendorCastErrorEvent {
   /**
    * The error that occurred.
    */
@@ -14793,7 +14855,7 @@ export interface PlayerEventMap {
    * <br/> - A key is `usable` if the CDM is certain the key can decrypt one or more blocks of media data.
    * <br/> - See {@link https://www.w3.org/TR/encrypted-media/#usable-for-decryption | Encrypted Media Extension - usable for decryption}.
    */
-  contentprotectionsuccess: Event<'contentprotectionsuccess'>;
+  contentprotectionsuccess: ContentProtectionSuccessEvent;
   /**
    * Fired when an error related to content protection occurs.
    */
@@ -15216,6 +15278,9 @@ export declare const players: PlayerList;
 /**
  * The global cast API.
  *
+ * @remarks
+ * <br/> - Only available with the feature `'chromecast'`, or after importing the `theoplayer/chromecast` module.
+ *
  * @category API
  * @category Casting
  * @public
@@ -15223,6 +15288,9 @@ export declare const players: PlayerList;
 export declare const cast: GlobalCast;
 /**
  * The global cache API.
+ *
+ * @remarks
+ * <br/> - Only available with the feature `'cache'`, or after importing the `theoplayer/cache` module.
  *
  * @category API
  * @category Caching
