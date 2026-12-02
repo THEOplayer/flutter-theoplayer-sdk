@@ -224,7 +224,7 @@ Future<void> runBasicTHEOlivePlaybackTest(WidgetTester tester, AndroidViewCompos
   testLog("Setting source");
 
   player.source = SourceDescription(sources: [
-    TheoLiveSource(src: "38yyniscxeglzr8n0lbku57b0"),
+    TheoLiveSource(src: "demo"),
   ]);
 
   await tester.pumpAndSettle(const Duration(seconds: 10));
@@ -268,7 +268,7 @@ Future<void> runVideoTrackEventsTest(WidgetTester tester, AndroidViewComposition
 
   testLog("Setting source for video track events test");
   player.source = SourceDescription(sources: [
-    TheoLiveSource(src: "38yyniscxeglzr8n0lbku57b0"),
+    TheoLiveSource(src: "demo"),
   ]);
 
   await tester.pumpAndSettle(const Duration(seconds: 10));
@@ -347,7 +347,7 @@ Future<void> runAudioTrackEventsTest(WidgetTester tester, AndroidViewComposition
 
   testLog("Setting source for audio track events test");
   player.source = SourceDescription(sources: [
-    TheoLiveSource(src: "38yyniscxeglzr8n0lbku57b0"),
+    TheoLiveSource(src: "demo"),
   ]);
 
   await tester.pumpAndSettle(const Duration(seconds: 10));
@@ -405,7 +405,7 @@ Future<void> runTextTrackEventsTest(WidgetTester tester, AndroidViewComposition 
 
   testLog("Setting source for text track events test");
   player.source = SourceDescription(sources: [
-    TheoLiveSource(src: "38yyniscxeglzr8n0lbku57b0"),
+    TheoLiveSource(src: "demo"),
   ]);
 
   await tester.pumpAndSettle(const Duration(seconds: 10));
@@ -444,7 +444,7 @@ Future<void> runQualityPropertiesTest(WidgetTester tester, AndroidViewCompositio
 
   testLog("Setting source for quality properties test");
   player.source = SourceDescription(sources: [
-    TheoLiveSource(src: "38yyniscxeglzr8n0lbku57b0"),
+    TheoLiveSource(src: "demo"),
   ]);
 
   await tester.pumpAndSettle(const Duration(seconds: 10));
@@ -539,7 +539,7 @@ Future<void> runLatenciesTest(WidgetTester tester, AndroidViewComposition androi
 
   testLog("Setting source for latencies test");
   player.source = SourceDescription(sources: [
-    TheoLiveSource(src: "38yyniscxeglzr8n0lbku57b0"),
+    TheoLiveSource(src: "demo"),
   ]);
 
   // Test latencies
@@ -595,7 +595,7 @@ Future<void> runTHEOliveAbrStrategyPerformanceTest(WidgetTester tester, AndroidV
 
   testLog("Setting THEOlive source");
   player.source = SourceDescription(sources: [
-    TheoLiveSource(src: "38yyniscxeglzr8n0lbku57b0"),
+    TheoLiveSource(src: "demo"),
   ]);
 
   // Wait just enough for initial track selection - ABR strategy only affects initial selection
@@ -656,7 +656,7 @@ Future<void> runTHEOliveAbrStrategyQualityTest(WidgetTester tester, AndroidViewC
 
   testLog("Setting THEOlive source");
   player.source = SourceDescription(sources: [
-    TheoLiveSource(src: "38yyniscxeglzr8n0lbku57b0"),
+    TheoLiveSource(src: "demo"),
   ]);
 
   // Wait just enough for initial track selection - ABR strategy only affects initial selection

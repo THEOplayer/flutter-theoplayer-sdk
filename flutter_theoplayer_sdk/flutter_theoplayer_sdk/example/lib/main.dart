@@ -279,7 +279,7 @@ class _MyAppState extends State<MyApp> {
                                    */
 
                                   player.source = SourceDescription(sources: [
-                                    TheoLiveSource(src: "38yyniscxeglzr8n0lbku57b0", latencyConfiguration: SourceLatencyConfiguration(targetOffset: 2.0)),
+                                    TheoLiveSource(src: "demo", latencyConfiguration: SourceLatencyConfiguration(targetOffset: 2.0)),
                                   ]);
                                 },
                                 child: const Text("THEOlive source"),
