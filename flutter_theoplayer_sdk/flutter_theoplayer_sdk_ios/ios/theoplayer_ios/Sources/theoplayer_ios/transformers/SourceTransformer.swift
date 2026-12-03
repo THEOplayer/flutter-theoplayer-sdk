@@ -98,7 +98,7 @@ struct SourceTransformer {
         
         switch typedSource.integration {
             case .theolive:
-                return TheoLiveSource(channelId: typedSource.src, targetLatency: typedSource.latencyConfiguration?.targetOffset)
+                return TheoLiveSource(src: typedSource.src, targetLatency: typedSource.latencyConfiguration?.targetOffset)
             default:
                 let drm = toDRMConfiguration(flutterDRMConfiguration: typedSource.drm)
                 let latencyConfiguration = typedSource.latencyConfiguration.map {
