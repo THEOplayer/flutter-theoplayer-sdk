@@ -2,14 +2,14 @@ PODS:
   - Flutter (1.0.0)
   - integration_test (0.0.1):
     - Flutter
-  - THEOplayer-Integration-THEOlive (11.15.1):
-    - THEOplayer-Integration-THEOlive/Base (= 11.15.1)
-  - THEOplayer-Integration-THEOlive/Base (11.15.1)
+  - THEOplayer-Integration-THEOlive (11.17.0):
+    - THEOplayer-Integration-THEOlive/Base (= 11.17.0)
+  - THEOplayer-Integration-THEOlive/Base (11.17.0)
   - theoplayer_ios (1.0.3):
     - Flutter
-    - THEOplayer-Integration-THEOlive (= 11.15.1)
-    - THEOplayerSDK-core (= 11.15.1)
-  - THEOplayerSDK-core (11.15.1)
+    - THEOplayer-Integration-THEOlive (= 11.17.0)
+    - THEOplayerSDK-core (= 11.17.0)
+  - THEOplayerSDK-core (11.17.0)
 
 DEPENDENCIES:
   - Flutter (from `Flutter`)
@@ -17,7 +17,7 @@ DEPENDENCIES:
   - theoplayer_ios (from `.symlinks/plugins/theoplayer_ios/ios`)
 
 SPEC REPOS:
-  trunk:
+  https://github.com/THEOplayer/cocoapods-specs.git:
     - THEOplayer-Integration-THEOlive
     - THEOplayerSDK-core
 
@@ -31,11 +31,11 @@ EXTERNAL SOURCES:
 
 SPEC CHECKSUMS:
   Flutter: 71a624a5bc0c04062bf19101d501e466baf2fb47
-  integration_test: 4a889634ef21a45d28d50d622cf412dc6d9f586e
-  THEOplayer-Integration-THEOlive: 6e8c2458c3d4a2c97e49b9cf8e64454865f192ed
-  theoplayer_ios: 6a1f141bbede5d130deea18cedfab6e076ced9ea
-  THEOplayerSDK-core: 7fbf33ca0fa7b45770a3fe720628998996a4bb45
+  integration_test: 252f60fa39af5e17c3aa9899d35d908a0721b573
+  THEOplayer-Integration-THEOlive: 7ed438a9e8f71b14398382400c9b73cfc4c51663
+  theoplayer_ios: 5ac4df60a950e4919b3381bb141fb8636fbe5760
+  THEOplayerSDK-core: 86ba01866f4df24d7d5f25e351162370f04b1a9b
 
-PODFILE CHECKSUM: 9c46fd01abff66081b39f5fa5767b3f1d0b11d76
+PODFILE CHECKSUM: d6aa9e110d15e57698216646bcdd93d70de34b36
 
 COCOAPODS: 1.17.0

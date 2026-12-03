@@ -268,9 +268,18 @@ By using the `flutter run android` command, you can try out your application on 
 
 ## Getting started on iOS
 
-No changes are required.
+If your app uses CocoaPods, add the THEOplayer specs repository at the top of your `ios/Podfile`, before the CocoaPods CDN:
 
-By using the `flutter run ios` command, you can try out your applicaiton on an iOS device.
+```ruby
+source 'https://github.com/THEOplayer/cocoapods-specs.git'
+source 'https://cdn.cocoapods.org/'
+```
+
+Starting with native SDK 11.16.0, new THEOplayer podspecs are published to this repository instead of CocoaPods Trunk. No changes are needed if you use Swift Package Manager.
+
+If your existing `Podfile.lock` still resolves the THEOplayer pods from Trunk, run `pod update THEOplayerSDK-core THEOplayer-Integration-THEOlive` from your `ios/` directory after adding the source.
+
+To try the app on an iOS device, run `flutter run -d <device-id>`.
 
 ## Getting started on Web
 

@@ -1,0 +1,1 @@
+export { MultiViewPlayer } from '../THEOplayer';
